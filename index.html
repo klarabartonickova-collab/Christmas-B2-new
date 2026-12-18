@@ -1,0 +1,968 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas B2 - Vocabulary & Habits Lab</title>
+<style>
+:root{
+--bg:#f4f6f2;
+--card:#fff;
+--ink:#1d3029;
+--muted:#61736b;
+--green:#17634a;
+--red:#a63d42;
+--gold:#d5a744;
+--line:#dce5dd;
+--soft:#eaf2eb;
+--shadow:0 12px 32px rgba(27,55,42,.08);
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+}
+header{
+background:linear-gradient(120deg,#123f32,#23634b);
+color:white;
+padding:28px 20px 24px;
+}
+.hero{max-width:1050px;margin:auto}
+.eyebrow{
+text-transform:uppercase;
+letter-spacing:.15em;
+font-size:.75rem;
+color:#d9e8d9;
+font-weight:700;
+}
+h1{
+font-size:clamp(2rem,5vw,3.2rem);
+line-height:1.05;
+margin:8px 0;
+}
+.hero p{max-width:700px;color:#e3eee6;margin:10px 0 0}
+main{
+max-width:1050px;
+margin:22px auto;
+padding:0 16px 50px;
+}
+.tabs{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin-bottom:18px;
+}
+.tab{
+border:1px solid var(--line);
+background:#fff;
+color:var(--ink);
+border-radius:999px;
+padding:10px 16px;
+font-weight:700;
+cursor:pointer;
+}
+.tab.active{
+background:var(--green);
+border-color:var(--green);
+color:white;
+}
+.panel{display:none}
+.panel.active{display:block}
+.card{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:18px;
+padding:22px;
+box-shadow:var(--shadow);
+margin-bottom:16px;
+}
+h2{font-size:1.45rem;margin:0 0 6px}
+h3{margin:0 0 8px;font-size:1.08rem}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.row{
+display:flex;
+gap:12px;
+align-items:center;
+flex-wrap:wrap;
+}
+button{
+border:0;
+border-radius:10px;
+padding:11px 16px;
+background:var(--green);
+color:white;
+font-weight:700;
+cursor:pointer;
+font-size:.95rem;
+}
+button.secondary{
+background:var(--soft);
+color:var(--green);
+border:1px solid #d5e5d8;
+}
+button.ghost{
+background:transparent;
+color:var(--green);
+border:1px solid var(--line);
+}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{
+width:100%;
+border:1px solid #cbd8cf;
+border-radius:10px;
+padding:12px;
+font:inherit;
+background:#fff;
+color:var(--ink);
+}
+label{display:block;font-weight:650;margin:12px 0 5px}
+textarea{min-height:110px;resize:vertical}
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:14px;
+}
+@media(max-width:680px){
+.grid{grid-template-columns:1fr}
+.card{padding:17px}
+}
+.pill{
+display:inline-block;
+background:var(--soft);
+color:var(--green);
+padding:4px 9px;
+border-radius:99px;
+font-size:.78rem;
+font-weight:750;
+}
+.progress{
+height:9px;
+background:#e6ece7;
+border-radius:20px;
+overflow:hidden;
+margin:12px 0;
+}
+.progress span{
+display:block;
+height:100%;
+width:0;
+background:var(--gold);
+transition:width .25s;
+}
+.flash{
+min-height:220px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:linear-gradient(145deg,#f8fbf7,#eaf2eb);
+border:1px solid var(--line);
+border-radius:16px;
+padding:25px;
+}
+.word{
+font-size:clamp(1.7rem,4vw,2.4rem);
+font-weight:800;
+color:var(--green);
+margin:8px 0;
+}
+.definition{max-width:620px;font-size:1.08rem}
+.options{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:14px;
+}
+.option{
+background:#fff;
+color:var(--ink);
+border:1px solid var(--line);
+text-align:left;
+min-height:55px;
+}
+.option.correct{
+border:2px solid #238254;
+background:#eef8f0;
+}
+.option.wrong{
+border:2px solid #b94a4a;
+background:#fff0f0;
+}
+.feedback{
+margin-top:12px;
+font-weight:700;
+min-height:26px;
+}
+.question{
+font-size:1.15rem;
+font-weight:750;
+margin:16px 0;
+}
+.taglist{
+display:flex;
+gap:7px;
+flex-wrap:wrap;
+margin:10px 0;
+}
+.tag{
+background:#f3f5f2;
+border:1px solid var(--line);
+border-radius:8px;
+padding:6px 9px;
+font-size:.88rem;
+}
+.result{
+padding:12px;
+border-radius:10px;
+background:var(--soft);
+margin-top:12px;
+}
+hr{
+border:0;
+border-top:1px solid var(--line);
+margin:18px 0;
+}
+footer{
+text-align:center;
+color:var(--muted);
+font-size:.85rem;
+padding:10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="hero">
+<div class="eyebrow">English vocabulary · B2</div>
+<h1>Christmas<br>Vocabulary & Habits Lab</h1>
+<p>
+Explore seasonal traditions, discuss changing habits,
+learn natural expressions and test how confidently
+you can talk about Christmas.
+</p>
+</div>
+</header>
+
+<main>
+
+<nav class="tabs" aria-label="Activities">
+<button class="tab active" data-tab="learn">1. Vocabulary</button>
+<button class="tab" data-tab="quiz">2. Quick quiz</button>
+<button class="tab" data-tab="phrases">3. Useful phrases</button>
+<button class="tab" data-tab="habits">4. Habits & debate</button>
+<button class="tab" data-tab="challenge">5. Speaking challenge</button>
+</nav>
+
+<!-- 1. VOCABULARY -->
+
+<section id="learn" class="panel active">
+
+<div class="card">
+<div class="row" style="justify-content:space-between">
+<div>
+<h2>Vocabulary flashcards</h2>
+<p class="muted">
+Study the meaning, then move through the deck.
+Try to use each word in your own sentence.
+</p>
+</div>
+<span class="pill" id="flashCount">1 / 16</span>
+</div>
+
+<div class="progress">
+<span id="flashProgress"></span>
+</div>
+
+<div class="flash">
+<span class="pill" id="flashCategory">Traditions</span>
+<div class="word" id="flashWord">to commemorate</div>
+<div class="definition" id="flashDefinition">
+to remember and show respect for an important event or person
+</div>
+<div class="muted small" id="flashExample" style="margin-top:12px">
+Example: Some families light a candle to commemorate relatives who have passed away.
+</div>
+</div>
+
+<div class="row" style="justify-content:center;margin-top:15px">
+<button class="secondary" id="prevCard">← Previous</button>
+<button class="secondary" id="flipCard">Show / hide meaning</button>
+<button id="nextCard">Next →</button>
+</div>
+</div>
+
+<div class="card">
+<h3>Try it</h3>
+<p class="muted">
+Choose one word from the deck and write an original sentence connected with Christmas.
+</p>
+<input id="ownSentence" placeholder="This Christmas, my family might…">
+<div class="row" style="margin-top:10px">
+<button class="secondary" id="saveSentence">Save my sentence</button>
+<span class="muted small" id="sentenceStatus"></span>
+</div>
+</div>
+
+</section>
+
+<!-- 2. QUIZ -->
+
+<section id="quiz" class="panel">
+
+<div class="card">
+<div class="row" style="justify-content:space-between">
+<div>
+<h2>Quick quiz</h2>
+<p class="muted">
+Choose the best meaning or complete the expression.
+</p>
+</div>
+<span class="pill" id="quizCount">Question 1 / 10</span>
+</div>
+
+<div class="progress">
+<span id="quizProgress"></span>
+</div>
+
+<div class="question" id="quizQuestion"></div>
+<div class="options" id="quizOptions"></div>
+<div class="feedback" id="quizFeedback" aria-live="polite"></div>
+
+<div class="row" style="margin-top:14px">
+<button id="nextQuestion" disabled>Next question</button>
+<button class="secondary" id="restartQuiz">Start again</button>
+<span class="muted" id="quizScore">Score: 0</span>
+</div>
+</div>
+
+</section>
+
+<!-- 3. USEFUL PHRASES -->
+
+<section id="phrases" class="panel">
+
+<div class="card">
+<h2>Natural Christmas expressions</h2>
+<p class="muted">
+Useful phrases for B2-level discussion.
+Match the phrase to the situation and practise saying it aloud.
+</p>
+<div id="phraseList" class="grid"></div>
+</div>
+
+<div class="card">
+<h3>Phrase builder</h3>
+<p>Complete the sentence with a phrase from the list above.</p>
+
+<div class="question">
+“We don't exchange expensive presents.
+We prefer to __________.”
+</div>
+
+<input id="phraseAnswer" placeholder="Type the missing phrase">
+
+<div class="row" style="margin-top:10px">
+<button id="checkPhrase">Check</button>
+<span class="muted small" id="phraseFeedback"></span>
+</div>
+</div>
+
+</section>
+
+<!-- 4. HABITS AND DEBATE -->
+
+<section id="habits" class="panel">
+
+<div class="card">
+<h2>Christmas habits: then and now</h2>
+<p class="muted">
+Think about how traditions are changing.
+Select a statement to reveal prompts and useful language.
+</p>
+<div class="grid" id="habitCards"></div>
+</div>
+
+<div class="card">
+<h3>Mini debate</h3>
+<p class="question">
+“Christmas has become too commercialised.”
+</p>
+<p>
+Prepare two arguments supporting the statement
+and two arguments against it.
+Include at least two expressions from the phrase bank.
+</p>
+
+<div class="grid">
+<div>
+<label for="forArgs">Arguments FOR</label>
+<textarea id="forArgs" placeholder="One reason why I agree is…"></textarea>
+</div>
+<div>
+<label for="againstArgs">Arguments AGAINST</label>
+<textarea id="againstArgs" placeholder="On the other hand…"></textarea>
+</div>
+</div>
+
+<button class="secondary" id="showDebateTips" style="margin-top:12px">
+Show discussion prompts
+</button>
+
+<div id="debateTips" class="result" hidden>
+Consider advertising, social media, family expectations,
+gift-giving, traditions, time together, charity,
+and the pressure to create a “perfect” Christmas.
+</div>
+
+</div>
+</section>
+
+<!-- 5. SPEAKING -->
+
+<section id="challenge" class="panel">
+
+<div class="card">
+<h2>Speaking challenge</h2>
+<p class="muted">
+Pick a task. Speak for 60–90 seconds.
+Try to use precise vocabulary, examples and linking expressions.
+</p>
+
+<div class="row">
+<button id="newPrompt">Give me a random challenge</button>
+<span class="pill">B2 speaking</span>
+</div>
+
+<div class="result" id="speakingPrompt" style="font-size:1.12rem;font-weight:700">
+Describe a Christmas tradition you would like to keep, change or introduce.
+Explain why.
+</div>
+
+<div class="taglist">
+<span class="tag">To begin with…</span>
+<span class="tag">What I particularly value is…</span>
+<span class="tag">Having said that…</span>
+<span class="tag">It largely depends on…</span>
+<span class="tag">All things considered…</span>
+</div>
+
+<label for="speakingNotes">Plan your key points</label>
+<textarea id="speakingNotes" placeholder="Opening idea · example · contrast · conclusion"></textarea>
+</div>
+
+<div class="card">
+<h3>Self-assessment</h3>
+<p class="muted">
+After speaking, rate your performance.
+</p>
+<div id="checks"></div>
+<div class="result" id="selfResult">
+Tick the skills you demonstrated.
+</div>
+</div>
+
+</section>
+
+<footer>
+Christmas Vocabulary & Habits Lab · B2 English practice
+</footer>
+
+</main>
+
+<script>
+
+// VOCABULARY FLASHCARDS
+
+const vocab = [
+["to commemorate","Traditions",
+"to remember and show respect for an important event or person",
+"Some families light a candle to commemorate relatives who have passed away."],
+
+["to cherish","Feelings",
+"to love, protect or value something deeply",
+"I cherish the time we spend together, even if the celebration is simple."],
+
+["a sense of belonging","Feelings",
+"the feeling of being accepted and connected to a group",
+"Family traditions can give children a sense of belonging."],
+
+["to get into the festive spirit","Festive mood",
+"to start feeling excited about a celebration",
+"Putting up decorations helps me get into the festive spirit."],
+
+["to go to great lengths","Habits",
+"to make a lot of effort to achieve something",
+"Some people go to great lengths to find the perfect present."],
+
+["a last-minute purchase","Shopping",
+"something bought just before it is needed",
+"Online shopping can reduce the need for last-minute purchases."],
+
+["a thoughtful gesture","Gift-giving",
+"a small action that shows you care about someone",
+"A handwritten note can be a more thoughtful gesture than an expensive gift."],
+
+["to stick to a budget","Shopping",
+"to spend no more than the amount of money you planned",
+"We agree on a spending limit and try to stick to a budget."],
+
+["to host a gathering","Celebrations",
+"to organise and welcome people to a social event",
+"My aunt usually hosts a family gathering on Christmas Eve."],
+
+["to catch up with relatives","Relationships",
+"to talk to family members you have not seen for some time",
+"The holidays give us a chance to catch up with relatives."],
+
+["to feel overwhelmed","Feelings",
+"to feel that there is too much to deal with",
+"People can feel overwhelmed by shopping, cooking and expectations."],
+
+["to uphold a tradition","Traditions",
+"to continue a custom or belief",
+"My grandparents want us to uphold the tradition of singing carols."],
+
+["to break with tradition","Traditions",
+"to do something differently from what is usually done",
+"This year we are breaking with tradition and travelling abroad."],
+
+["to make a conscious effort","Habits",
+"to deliberately try to do something",
+"We make a conscious effort to spend less time on our phones."],
+
+["excessive consumption","Society",
+"buying or using more than is necessary",
+"Some people are concerned about excessive consumption during the holidays."],
+
+["a charitable cause","Giving",
+"an organisation, activity or idea that helps people in need",
+"Our class is collecting donations for a local charitable cause."]
+];
+
+let fi=0;
+let showMeaning=true;
+
+const $ = id => document.getElementById(id);
+
+function renderFlash(){
+let v=vocab[fi];
+
+$("flashWord").textContent=v[0];
+$("flashCategory").textContent=v[1];
+
+$("flashDefinition").textContent=showMeaning
+?v[2]
+:"Think about the meaning. Click “Show / hide meaning” when you are ready.";
+
+$("flashExample").textContent=showMeaning
+?"Example: "+v[3]
+:"";
+
+$("flashCount").textContent=`${fi+1} / ${vocab.length}`;
+
+$("flashProgress").style.width=
+((fi+1)/vocab.length*100)+"%";
+}
+
+$("prevCard").onclick=()=>{
+fi=(fi-1+vocab.length)%vocab.length;
+showMeaning=true;
+renderFlash();
+};
+
+$("nextCard").onclick=()=>{
+fi=(fi+1)%vocab.length;
+showMeaning=true;
+renderFlash();
+};
+
+$("flipCard").onclick=()=>{
+showMeaning=!showMeaning;
+renderFlash();
+};
+
+renderFlash();
+
+$("saveSentence").onclick=()=>{
+let s=$("ownSentence").value.trim();
+$("sentenceStatus").textContent=s
+?"Sentence saved for this session."
+:"Write a sentence first.";
+};
+
+// QUICK QUIZ
+
+const questions = [
+
+["What does “to uphold a tradition” mean?",
+["To continue a custom","To cancel a celebration","To spend too much money","To invite a large group"],
+0,"“Uphold” means support or maintain."],
+
+["A “thoughtful gesture” is…",
+["an expensive item","an action showing care","a formal invitation","a traditional meal"],
+1,"It is the care behind the action that matters."],
+
+["If you “feel overwhelmed”, you…",
+["feel extremely relaxed","have too little to do","feel unable to manage everything","are looking forward to something"],
+2,"The word describes feeling that demands are too much."],
+
+["Choose the best completion: “We should try to ___ a budget.”",
+["stick to","break up","catch up","go into"],
+0,"The natural collocation is “stick to a budget”."],
+
+["“To break with tradition” means…",
+["to damage a family heirloom","to do something in a new or different way","to forget an important date","to repeat a custom"],
+1,"You decide not to follow the usual custom."],
+
+["Which phrase means “meet and talk after not seeing someone for a while”?",
+["get into the spirit","go to great lengths","catch up with relatives","make a purchase"],
+2,"You catch up with someone by exchanging news."],
+
+["A “last-minute purchase” is made…",
+["well in advance","at the very end, just before it is needed","only online","for someone you do not know"],
+1,"“Last-minute” means very close to the deadline or event."],
+
+["Which is closest in meaning to “cherish”?",
+["value deeply","avoid completely","complain about","replace regularly"],
+0,"To cherish something is to value it deeply."],
+
+["“Excessive consumption” refers to…",
+["buying or using more than necessary","sharing things with others","recycling old decorations","planning a family meal"],
+0,"“Excessive” means more than is reasonable or needed."],
+
+["Choose the best completion: “We made a conscious ___ to reduce waste.”",
+["effort","length","belonging","gesture"],
+0,"The collocation is “make a conscious effort”."]
+];
+
+let qi=0;
+let score=0;
+let answered=false;
+
+function renderQuiz(){
+
+let q=questions[qi];
+
+$("quizQuestion").textContent=q[0];
+
+$("quizCount").textContent=
+`Question ${qi+1} / ${questions.length}`;
+
+$("quizProgress").style.width=
+((qi+1)/questions.length*100)+"%";
+
+$("quizFeedback").textContent="";
+$("nextQuestion").disabled=true;
+$("nextQuestion").textContent="Next question";
+
+answered=false;
+$("quizOptions").innerHTML="";
+
+q[1].forEach((a,i)=>{
+
+let b=document.createElement("button");
+b.className="option";
+b.textContent=a;
+
+b.onclick=()=>answer(i,b);
+
+$("quizOptions").appendChild(b);
+
+});
+
+$("quizScore").textContent=`Score: ${score}`;
+
+}
+
+function answer(i,b){
+
+if(answered)return;
+
+answered=true;
+
+let q=questions[qi];
+
+[...$("quizOptions").children].forEach((x,j)=>{
+
+x.disabled=true;
+
+if(j===q[2])x.classList.add("correct");
+
+});
+
+if(i===q[2]){
+
+score++;
+
+$("quizFeedback").textContent="Correct! "+q[3];
+
+}else{
+
+b.classList.add("wrong");
+
+$("quizFeedback").textContent="Not quite. "+q[3];
+
+}
+
+$("quizScore").textContent=`Score: ${score}`;
+
+$("nextQuestion").disabled=false;
+
+$("nextQuestion").textContent=
+qi===questions.length-1?"See results":"Next question";
+
+}
+
+$("nextQuestion").onclick=()=>{
+
+if(qi<questions.length-1){
+
+qi++;
+renderQuiz();
+
+}else{
+
+$("quizQuestion").textContent=
+`You scored ${score} out of ${questions.length}.`;
+
+$("quizOptions").innerHTML="";
+
+$("quizFeedback").textContent=score>=8
+?"Excellent work — your Christmas vocabulary is in good shape."
+:"Good practice. Review the flashcards and try again.";
+
+$("nextQuestion").disabled=true;
+$("nextQuestion").textContent="Finished";
+
+}
+
+};
+
+$("restartQuiz").onclick=()=>{
+qi=0;
+score=0;
+renderQuiz();
+};
+
+renderQuiz();
+
+// USEFUL PHRASES
+
+const phrases=[
+
+["It’s the thought that counts.",
+"The intention matters more than the price of a present."],
+
+["I’m not one for extravagant celebrations.",
+"I do not particularly enjoy celebrations that are too expensive or elaborate."],
+
+["We take it in turns to host.",
+"Different people organise the gathering each year."],
+
+["I’d rather have quality time than material gifts.",
+"Time together is more important to me than things."],
+
+["It has become a bit of a family ritual.",
+"It is now a regular activity that is special to the family."],
+
+["Let’s not lose sight of what matters.",
+"We should remember the most important things."],
+
+["The holidays can put a strain on family relationships.",
+"The holidays can create tension or stress between relatives."],
+
+["We try to keep things low-key.",
+"We prefer a simple, relaxed celebration."]
+
+];
+
+$("phraseList").innerHTML=phrases.map(p=>`
+
+<div class="card" style="box-shadow:none;margin:0;padding:14px">
+<strong>${p[0]}</strong>
+<div class="muted small" style="margin-top:5px">${p[1]}</div>
+</div>
+
+`).join("");
+
+$("checkPhrase").onclick=()=>{
+
+let a=$("phraseAnswer").value.toLowerCase();
+
+let ok=
+a.includes("quality time")||
+a.includes("spend time together")||
+a.includes("focus on time together");
+
+$("phraseFeedback").textContent=ok
+?"Good answer! A natural option is “focus on quality time together.”"
+:"Try: “focus on quality time together”.";
+
+};
+
+// CHRISTMAS HABITS
+
+const habits=[
+
+["Gift-giving",
+"Do people feel pressure to buy presents? Are handmade or experience-based gifts becoming more popular?",
+"thoughtful gesture · stick to a budget · excessive consumption"],
+
+["Food and celebrations",
+"Are traditional meals still important? Who does most of the cooking? Are people choosing simpler celebrations?",
+"host a gathering · take it in turns · go to great lengths"],
+
+["Technology",
+"Do people spend too much time taking photos or checking their phones? Can video calls bring families closer?",
+"make a conscious effort · stay connected · be fully present"],
+
+["Family traditions",
+"Which customs are worth keeping? Is it acceptable to change traditions as families and lifestyles change?",
+"uphold a tradition · break with tradition · sense of belonging"],
+
+["Volunteering and giving",
+"Do people help others more during the festive season? Should charity be part of Christmas traditions?",
+"charitable cause · give something back · community spirit"],
+
+["Stress and expectations",
+"What creates pressure? How can families avoid arguments and unrealistic expectations?",
+"feel overwhelmed · put a strain on · keep things low-key"]
+
+];
+
+$("habitCards").innerHTML=habits.map(h=>`
+
+<div class="card" style="box-shadow:none;margin:0;padding:14px">
+
+<h3>${h[0]}</h3>
+
+<p>${h[1]}</p>
+
+<div class="taglist">
+${h[2].split(" · ").map(x=>`<span class="tag">${x}</span>`).join("")}
+</div>
+
+<button class="secondary"
+onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">
+Discuss this topic
+</button>
+
+<p class="result" hidden>
+<strong>Discuss:</strong>
+Give a personal example, compare generations
+and suggest one positive change.
+</p>
+
+</div>
+
+`).join("");
+
+$("showDebateTips").onclick=()=>{
+$("debateTips").hidden=!$("debateTips").hidden;
+};
+
+// SPEAKING CHALLENGE
+
+const prompts=[
+
+"Describe a Christmas tradition you would like to keep, change or introduce. Explain why.",
+
+"Some people find Christmas stressful rather than enjoyable. Why might this be, and what could help?",
+
+"Compare the way Christmas is celebrated by older and younger generations.",
+
+"Would you rather spend Christmas with a large group of relatives or have a quiet celebration? Give reasons.",
+
+"Do social media and advertising influence the way people celebrate Christmas? Explain your view.",
+
+"Should people spend less money on presents and more time helping others? Discuss both sides.",
+
+"Describe a memorable festive experience. What made it meaningful?",
+
+"Imagine you are planning a low-waste Christmas celebration for your friends. What would you organise?"
+
+];
+
+$("newPrompt").onclick=()=>{
+
+let old=$("speakingPrompt").textContent;
+
+let choices=prompts.filter(p=>p!==old);
+
+$("speakingPrompt").textContent=
+choices[Math.floor(Math.random()*choices.length)];
+
+};
+
+// SELF-ASSESSMENT
+
+const criteria=[
+
+"I used at least five B2-level words or expressions.",
+
+"I supported my opinions with reasons or examples.",
+
+"I compared ideas or acknowledged another point of view.",
+
+"I used linking expressions to organise my answer.",
+
+"I spoke clearly and reached a conclusion."
+
+];
+
+$("checks").innerHTML=criteria.map((c,i)=>`
+
+<label style="font-weight:500">
+<input type="checkbox" class="criterion" style="width:auto;margin-right:8px">
+${c}
+</label>
+
+`).join("");
+
+document.querySelectorAll(".criterion").forEach(x=>{
+
+x.onchange=()=>{
+
+let n=[...document.querySelectorAll(".criterion")]
+.filter(c=>c.checked).length;
+
+$("selfResult").textContent=
+`You ticked ${n} out of ${criteria.length} speaking goals. ${
+n===5
+?"Excellent — all goals achieved!"
+:"Choose one goal to focus on next time."
+}`;
+
+};
+
+});
+
+// NAVIGATION
+
+document.querySelectorAll(".tab").forEach(t=>{
+
+t.onclick=()=>{
+
+document.querySelectorAll(".tab")
+.forEach(x=>x.classList.remove("active"));
+
+document.querySelectorAll(".panel")
+.forEach(x=>x.classList.remove("active"));
+
+t.classList.add("active");
+
+$(t.dataset.tab).classList.add("active");
+
+};
+
+});
+
+</script>
+</body>
+</html>
